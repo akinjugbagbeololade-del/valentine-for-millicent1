@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine, Millicent 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f7c1cc, #7b1e3c);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      padding: 40px 25px;
+      border-radius: 20px;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      color: #ffe6ee;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .signature {
+      margin-top: 15px;
+      font-style: italic;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 25px;
+      position: relative;
+    }
+
+    button {
+      border: none;
+      padding: 14px 26px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ffd700, #ffb6c1);
+      color: #7b1e3c;
+      font-weight: bold;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.08);
+    }
+
+    #noBtn {
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+      position: relative;
+    }
+
+    .celebration {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #ffb6c1, #7b1e3c);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 5;
+    }
+
+    .celebration h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .celebration p {
+      font-size: 1.2rem;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.6);
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .music {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="music" id="musicToggle">🎵 Music</div>
+
+  <div class="container">
+    <h1>Dear Millicent</h1>
+    <h2>Will You Be My Valentine? 💕</h2>
+
+    <p>
+      From the moment you came into my life, everything became softer, warmer, and more beautiful.
+      You make my heart smile in ways words can’t fully explain, and every day with you feels like a gift.
+    </p>
+
+    <p class="signature">— Lade 💕</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+  </div>
+
+  <div class="celebration" id="celebration">
+    <h1>She Said YES! 💖</h1>
+    <p>You’ve made me the happiest! 💕</p>
+  </div>
+
+  <iframe id="bgMusic" style="display:none" src="https://open.spotify.com/embed/track/4PMqSO5qyjpvzhlLI5GnID" width="300" height="80" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const celebration = document.getElementById('celebration');
+    const music = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+
+    let noScale = 1;
+
+    noBtn.addEventListener('mouseover', () => {
+      noScale -= 0.08;
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 120);
+      noBtn.style.transform = `translate(${x}px, ${y}px) scale(${Math.max(noScale, 0.6)}) rotate(${Math.random()*20-10}deg)`;
+      noBtn.textContent = 'Wait 😳';
+      if (noScale <= 0.6) {
+        noBtn.textContent = 'Okay okay 😅';
+        setTimeout(() => noBtn.style.display = 'none', 600);
+      }
+    });
+      const y = Math.random() * (window.innerHeight - 100);
+      noBtn.style.transform = `translate(${x}px, ${y}px) scale(${Math.max(noScale, 0.4)})`;
+      if (noScale <= 0.4) {
+        noBtn.style.display = 'none';
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      celebration.style.display = 'flex';
+      launchConfetti();
+    });
+
+    function launchConfetti() {
+      for (let i = 0; i < 80; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = Math.random() * 24 + 12 + 'px';
+        heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+      }
+    }
+
+    musicToggle.addEventListener('click', () => {
+      alert('Tap play on the Snooze track 💕 (Spotify will open if needed)');
+      document.getElementById('bgMusic').style.display = 'block';
+    });
+        musicToggle.textContent = '🔊 Music On';
+      } else {
+        music.pause();
+        musicToggle.textContent = '🎵 Music';
+      }
+    });
+
+    // background hearts
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 500);
+  </script>
+</body>
+</html>
